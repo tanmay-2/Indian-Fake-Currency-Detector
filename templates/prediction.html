@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% set active_page = 'home' %}
+
+{% block title %}Verification Results{% endblock %}
+
+{% block content %}
+  <main class="container pb-5">
+    <section class="page-header">
+      <span class="eyebrow">Run complete</span>
+      <h1 class="page-title">Verification summary for Rs. {{ summary.note_value }} notes</h1>
+      <p class="section-copy">Review the totals first, then inspect each uploaded note card below.</p>
+    </section>
+
+    <section class="pb-4">
+      <div class="summary-grid">
+        <div class="summary-item">
+          <strong>{{ summary.uploaded_count }}</strong>
+          <span>Images processed</span>
+        </div>
+        <div class="summary-item">
+          <strong>{{ summary.genuine_count }}</strong>
+          <span>Marked genuine</span>
+        </div>
+        <div class="summary-item">
+          <strong>{{ summary.fake_count }}</strong>
+          <span>Marked fake</span>
+        </div>
+        <div class="summary-item">
+          <strong>Rs. {{ summary.genuine_total }}</strong>
+          <span>Total genuine amount</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-4">
+      <div class="result-grid">
+        {% for result in results %}
+          <article class="glass-card result-card">
+            <div class="result-frame">
+              <img src="/{{ result.image_path }}" alt="{{ result.filename }}">
+            </div>
+            <div class="pt-3">
+              {% set is_genuine = 'Genuine' in result.status %}
+              <span class="status-pill {% if is_genuine %}genuine{% else %}fake{% endif %}">
+                {% if is_genuine %}Genuine{% else %}Fake{% endif %}
+              </span>
+              <h2 class="section-title mt-3 mb-2">{{ result.filename }}</h2>
+              <div class="result-meta">
+                <div><strong>Detection result:</strong> {{ result.status }}</div>
+                <div><strong>Confidence score:</strong> {{ result.score }}%</div>
+                <div><strong>Denomination:</strong> Rs. {{ summary.note_value }}</div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <a href="{{ url_for('main') }}" class="btn btn-secondary-soft">Analyze another batch</a>
+  </main>
+{% endblock %}
