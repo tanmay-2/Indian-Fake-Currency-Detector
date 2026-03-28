@@ -13,7 +13,7 @@
             <span class="eyebrow">Currency screening workflow</span>
             <h1 class="display-title">Check Indian currency notes with a cleaner, guided upload flow.</h1>
             <p class="hero-text">
-              Upload one or more note images, choose the denomination once, and review authenticity results in a structured summary.
+              Upload one or more note images, let the app identify whether each note is Rs. 10, 20, 50, 100, 200, or 500, and review the authenticity results in a structured summary.
             </p>
             <div class="hero-stats">
               <div class="stat-chip">
@@ -34,7 +34,7 @@
         <div class="col-lg-5">
           <div class="glass-card upload-card h-100">
             <h2 class="section-title">Start a verification run</h2>
-            <p class="section-copy mb-4">Use clear front-facing note images for the best read on visible security features.</p>
+            <p class="section-copy mb-4">Use clear front-facing note images. The app can now detect the denomination automatically and place each upload into the matching folder.</p>
 
             {% if error %}
               <div class="alert alert-soft" role="alert">
@@ -55,7 +55,8 @@
               </div>
 
               <div class="form-group mb-4">
-                <span class="field-label">Select note value</span>
+                <span class="field-label">Optional denomination override</span>
+                <p class="section-copy mb-3">Leave this blank to auto-detect whether the note is Rs. 10, 20, 50, 100, 200, or 500.</p>
                 <div class="note-grid">
                   {% for value in ['10', '20', '50', '100', '200', '500'] %}
                     <label class="note-choice">
@@ -66,7 +67,7 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-brand btn-block">Check authenticity</button>
+              <button type="submit" class="btn btn-brand btn-block">Detect note and check authenticity</button>
             </form>
           </div>
         </div>
@@ -85,7 +86,7 @@
         </article>
         <article class="info-card">
           <h3>What you get back</h3>
-          <p class="mb-0 muted-copy">The results page shows per-image confidence, note status, and a summary of the genuine amount detected.</p>
+          <p class="mb-0 muted-copy">The results page shows the detected denomination, authenticity result, storage folder, and a summary of the genuine amount detected.</p>
         </article>
       </div>
     </section>
